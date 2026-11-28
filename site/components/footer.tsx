@@ -1,6 +1,6 @@
 import { HermiteMark } from "@/components/hermite-mark";
 import { PRODUCTS } from "@/lib/products";
-import { CREDIT, CUT_DOCS, CUT_REPO, CUT_SUPPORT, CUT_URL, HUB_URL } from "@/lib/config";
+import { CREDIT, CUT_DOCS, CUT_SUPPORT, CUT_URL, HUB_URL } from "@/lib/config";
 
 /** The footer for every page, on both hermitelabs.com and cut.hermitelabs.com. */
 export function SiteFooter() {
@@ -31,7 +31,6 @@ export function SiteFooter() {
               <li><a href={CUT_DOCS}>Docs</a></li>
               <li><a href={`${CUT_URL}/changelog`}>Changelog</a></li>
               <li><a href={CUT_SUPPORT}>Support</a></li>
-              <li><a href={CUT_REPO}>GitHub</a></li>
             </ul>
           </nav>
           <nav aria-label="Legal">

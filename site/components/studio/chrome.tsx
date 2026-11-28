@@ -1,5 +1,5 @@
 import { BuyButton, Price, RegionToggle } from "@/components/studio/pricing";
-import { CHECKOUT_LIVE, CREDIT, CUT_REPO, CUT_URL, FLOW_URL, HUB_URL } from "@/lib/config";
+import { CHECKOUT_LIVE, CREDIT, CUT_SUPPORT, CUT_URL, FLOW_URL, HUB_URL } from "@/lib/config";
 
 /** The Hermite Labs mark: a Hermite spline between two handles. */
 export function HermiteSpline({ size = 22 }: { size?: number }) {
@@ -103,7 +103,7 @@ export function StudioFooter() {
           <a className={link} href={`${HUB_URL}/eula`}>EULA</a>
           <a className={link} href={`${HUB_URL}/refunds`}>Refunds</a>
           <a className={link} href={`${CUT_URL}/changelog`}>Changelog</a>
-          <a className={link} href={`${CUT_REPO}/issues`}>Support</a>
+          <a className={link} href={CUT_SUPPORT}>Support</a>
           <span className="text-studio-border-strong">|</span>
           <a className="text-studio-text hover:text-studio-accent transition-colors" href={HUB_URL}>Hermite Labs</a>
           <a className="text-studio-text hover:text-studio-accent transition-colors" href={CUT_URL}>HermiteCut</a>
