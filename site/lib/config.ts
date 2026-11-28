@@ -6,15 +6,20 @@ export const HUB_URL = "https://www.hermitelabs.com";
 export const FLOW_URL = "https://flow.hermitelabs.com";
 export const CUT_URL = "https://cut.hermitelabs.com";
 
+/** The HermiteCut repository is private: never link visitors to it. */
 export const CUT_REPO = "https://github.com/gafaraleshe/HermiteCut";
-/** "Download" always points at the latest GitHub Release. */
-export const CUT_DOWNLOAD = `${CUT_REPO}/releases/latest`;
-/** Direct downloads of the latest release's installers. */
-export const CUT_DOWNLOAD_WIN = `${CUT_DOWNLOAD}/download/HermiteCut-Windows-Setup.exe`;
-export const CUT_DOWNLOAD_MAC = `${CUT_DOWNLOAD}/download/HermiteCut-Mac-arm64.dmg`;
-export const CUT_DOWNLOAD_MAC_INTEL = `${CUT_DOWNLOAD}/download/HermiteCut-Mac-x64.dmg`;
-export const CUT_DOCS = `${CUT_REPO}#readme`;
-export const CUT_SUPPORT = `${CUT_REPO}/issues`;
+/**
+ * HermiteCut is paid and its GitHub Releases are private, so every download
+ * goes to the buyer's Polar account (the customer portal), or to the purchase
+ * section until that link is set.
+ */
+export const CUT_DOWNLOAD = process.env.NEXT_PUBLIC_POLAR_PORTAL_URL || `${CUT_URL}/#purchase`;
+export const CUT_DOWNLOAD_WIN = CUT_DOWNLOAD;
+export const CUT_DOWNLOAD_MAC = CUT_DOWNLOAD;
+export const CUT_DOWNLOAD_MAC_INTEL = CUT_DOWNLOAD;
+export const CUT_DOCS = process.env.NEXT_PUBLIC_CUT_DOCS_URL || `${CUT_URL}/#faq`;
+/** Support: set NEXT_PUBLIC_CUT_SUPPORT_URL (e.g. mailto:support@…) in Vercel. */
+export const CUT_SUPPORT = process.env.NEXT_PUBLIC_CUT_SUPPORT_URL || `${CUT_URL}/#faq`;
 
 /**
  * ─── CHECKOUT ───────────────────────────────────────────────────────────────
