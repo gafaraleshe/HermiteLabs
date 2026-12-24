@@ -23,7 +23,7 @@ Both sites are one Next.js app (this `site/` folder) on **one Vercel project**.
 
 | Name | Needed | What it does |
 |---|---|---|
-| `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | when you start selling | The Polar checkout link. Empty = every Buy button is hidden and only Download shows. |
+| `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | when you start selling | The Polar checkout link. Empty = Buy buttons become "Tell me when it's on sale" and open the contact form. |
 | `NEXT_PUBLIC_CUT_PRICE_GBP` | optional | The UK price label (default `£30`). See the table below. |
 | `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | only for `/api/waitlist` | Unchanged from before. |
 
@@ -54,7 +54,7 @@ Check locally with `npm ci && npx next build && npx next start`, then
 
 | Variable | Default | What it does |
 |---|---|---|
-| `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | empty | The Polar checkout link. While empty, every page offers the free download and no Buy button shows. Once set, Buy buttons, the price card, "one-time licence" copy and the Polar footer note all switch on. |
+| `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | empty | The Polar checkout link. While empty, prices show and Buy buttons become "Tell me when it's on sale". Once set, Buy buttons, the price card, "one-time licence" copy and the Polar footer note all switch on. |
 | `NEXT_PUBLIC_POLAR_PORTAL_URL` | empty | The Polar customer portal, where buyers find their licence key and downloads ("Already bought?" links). |
 | `NEXT_PUBLIC_POLAR_CHECKOUT_URL_USD` | empty | Optional separate link for US buyers; the main link is used if empty. |
 | `NEXT_PUBLIC_CUT_PRICE_GBP` | `£30` | Price for the UK and elsewhere. |

@@ -6,20 +6,32 @@ export const HUB_URL = "https://www.hermitelabs.com";
 export const FLOW_URL = "https://flow.hermitelabs.com";
 export const CUT_URL = "https://cut.hermitelabs.com";
 
+/** The HermiteCut repository is private: never link visitors to it. */
 export const CUT_REPO = "https://github.com/gafaraleshe/HermiteCut";
-/** "Download" always points at the latest GitHub Release. */
-export const CUT_DOWNLOAD = `${CUT_REPO}/releases/latest`;
-/** Direct downloads of the latest release's installers. */
-export const CUT_DOWNLOAD_WIN = `${CUT_DOWNLOAD}/download/HermiteCut-Windows-Setup.exe`;
-export const CUT_DOWNLOAD_MAC = `${CUT_DOWNLOAD}/download/HermiteCut-Mac-arm64.dmg`;
-export const CUT_DOWNLOAD_MAC_INTEL = `${CUT_DOWNLOAD}/download/HermiteCut-Mac-x64.dmg`;
-export const CUT_DOCS = `${CUT_REPO}#readme`;
-export const CUT_SUPPORT = `${CUT_REPO}/issues`;
+/**
+ * HermiteCut is paid and its GitHub Releases are private, so every download
+ * goes to the buyer's Polar account (the customer portal), or to the purchase
+ * section until that link is set.
+ */
+export const CUT_DOWNLOAD = process.env.NEXT_PUBLIC_POLAR_PORTAL_URL || `${CUT_URL}/#purchase`;
+export const CUT_DOWNLOAD_WIN = CUT_DOWNLOAD;
+export const CUT_DOWNLOAD_MAC = CUT_DOWNLOAD;
+export const CUT_DOWNLOAD_MAC_INTEL = CUT_DOWNLOAD;
+export const CUT_DOCS = process.env.NEXT_PUBLIC_CUT_DOCS_URL || `${CUT_URL}/#faq`;
+/** The studio's working inbox. hermitelabs.com itself cannot receive email. */
+export const CONTACT_EMAIL = "contact@shotbygafar.com";
+/** HermiteFlow delivers the contact form for every site (server/contact.ts there). */
+export const CONTACT_API = process.env.NEXT_PUBLIC_CONTACT_API || `${FLOW_URL}/api/contact`;
+export const CUT_SUPPORT = process.env.NEXT_PUBLIC_CUT_SUPPORT_URL || `${HUB_URL}/contact`;
+/** Where "tell me when it's on sale" goes until checkout is live. */
+export const CUT_NOTIFY = `${HUB_URL}/contact?about=launch`;
+/** Must match shared/plans.ts in the HermiteFlow repository. */
+export const FLOW_PRICE = { monthly: 12, annual: 120, freeClients: 5, freeInvoices: 20 };
 
 /**
  * ─── CHECKOUT ───────────────────────────────────────────────────────────────
  * The Polar checkout link for HermiteCut. While this is empty, every "Buy"
- * button is hidden and the pages show "Download" only. Paste the link from
+ * button becomes "Tell me when it's on sale" and opens the contact form. Paste the link from
  * Polar (Products → HermiteCut → Checkout link), or set
  * NEXT_PUBLIC_POLAR_CHECKOUT_URL in Vercel, then redeploy.
  */
@@ -46,7 +58,7 @@ export const COMPANY = {
   // TODO(owner): registered office address and company number for the legal pages.
   address: "",
   companyNumber: "",
-  email: "", // TODO(owner): a support / legal contact address
+  email: CONTACT_EMAIL,
 };
 
 export const CREDIT = { label: "Made by Gafar · Gaffy Studios", href: "https://gaffystudios.com/" };

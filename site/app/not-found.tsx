@@ -18,7 +18,7 @@ export default function NotFound() {
             <h1 className="font-display font-black text-4xl sm:text-6xl tracking-tight text-studio-text">This page isn&apos;t here.</h1>
             <p className="text-studio-muted mt-4 mb-8">It may have moved. HermiteCut lives at cut.hermitelabs.com and HermiteFlow at flow.hermitelabs.com.</p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a className={`${btn} bg-gradient-to-r from-studio-accent to-studio-accent-deep text-white shadow-ember-glow`} href={CUT_URL}>Go to HermiteCut</a>
+              <a className={`${btn} bg-gradient-to-r from-studio-accent to-studio-accent-deep text-studio-bg shadow-ember-glow`} href={CUT_URL}>Go to HermiteCut</a>
               <a className={`${btn} bg-studio-elevated border border-studio-border-strong text-studio-text`} href={FLOW_URL}>HermiteFlow ↗</a>
               <a className={`${btn} bg-studio-bg border border-studio-border text-studio-muted`} href={HUB_URL}>Hermite Labs home</a>
             </div>

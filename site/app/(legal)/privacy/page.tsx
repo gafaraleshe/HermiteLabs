@@ -14,7 +14,7 @@ export default function Privacy() {
       <h2>When you buy</h2>
       <p>Purchases are handled by our payment provider, the merchant of record. It processes your name, email, billing details and payment information to take payment, issue receipts and meet tax law, and shares with us what we need to deliver your licence and support you (your name, email and order details).</p>
       <h2>When you contact us</h2>
-      <p>If you ask for support, we use what you send us to help you. Messages on GitHub are public; do not post personal details there.</p>
+      <p>If you ask for support, we use what you send us to reply and to help you. The contact form is delivered by Vercel (hosting) and Resend (email).</p>
       <h2>Your rights</h2>
       <p>Under UK GDPR you can ask to see, correct or delete the personal data we hold about you, or object to how we use it. Contact us to do so. You can also complain to the Information Commissioner&apos;s Office (ico.org.uk).</p>
       <h2>How long we keep it</h2>

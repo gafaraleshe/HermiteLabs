@@ -7,6 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: HUB_URL, lastModified: now, priority: 1 },
     { url: CUT_URL, lastModified: now, priority: 1 },
     { url: `${CUT_URL}/changelog`, lastModified: now, priority: 0.6 },
+    ...["pricing", "contact"].map(p => ({ url: `${HUB_URL}/${p}`, lastModified: now, priority: 0.8 })),
     ...["terms", "privacy", "refunds", "eula"].map(p => ({ url: `${HUB_URL}/${p}`, lastModified: now, priority: 0.3 })),
   ];
 }
