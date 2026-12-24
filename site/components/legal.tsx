@@ -9,7 +9,7 @@ export function Company() {
       {COMPANY.companyNumber ? `, a company registered in England and Wales (company number ${COMPANY.companyNumber})` : ""}
       {COMPANY.address ? `, registered office ${COMPANY.address}` : ""}.
       {" "}Contact us {COMPANY.email ? <>at <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a> or </> : ""}
-      through <a href={CUT_SUPPORT}>HermiteCut support</a>.
+      through the <a href={CUT_SUPPORT}>contact form</a>.
     </p>
   );
 }

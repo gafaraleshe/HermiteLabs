@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import { CHECKOUT_LIVE, CUT_DOWNLOAD, CUT_PRICE_GBP, CUT_PRICE_USD, POLAR_CHECKOUT_URL, POLAR_CHECKOUT_URL_USD } from "@/lib/config";
+import { CHECKOUT_LIVE, CUT_NOTIFY, CUT_PRICE_GBP, CUT_PRICE_USD, POLAR_CHECKOUT_URL, POLAR_CHECKOUT_URL_USD } from "@/lib/config";
 
 /**
  * HermiteCut's price by region (£ for the UK and elsewhere, $ for the US),
  * shared by every price on the page. The region comes from the visitor's own
  * choice, else their time zone and language. Buy buttons go to the real Polar
- * checkout; until a checkout link is set, they offer the free download instead.
+ * checkout; until a checkout link is set, they take a message for launch day.
  */
 export type Region = "UK" | "US";
 const KEY = "hc-region";
@@ -77,14 +77,14 @@ export function RegionToggle({ size = "sm", long = false }: { size?: "sm" | "md"
 
 /**
  * The main call to action. With checkout live: "Buy HermiteCut — £30" to
- * Polar. Before that: the free download.
+ * Polar. Before that: ask to be told when it's on sale.
  */
 export function BuyButton({ className = "", label = "Buy HermiteCut", short = false }: { className?: string; label?: string; short?: boolean }) {
   const { region } = useRegion();
   if (!CHECKOUT_LIVE) {
     return (
-      <a className={className} href={CUT_DOWNLOAD}>
-        {short ? "Download" : "Download HermiteCut"}
+      <a className={className} href={CUT_NOTIFY}>
+        {short ? "Notify me" : "Tell me when it's on sale"}
       </a>
     );
   }

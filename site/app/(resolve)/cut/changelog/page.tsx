@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
-import { CHECKOUT_LIVE, CUT_DOWNLOAD, CUT_URL, POLAR_PORTAL_URL } from "@/lib/config";
+import { CHECKOUT_LIVE, CUT_NOTIFY, CUT_URL, POLAR_PORTAL_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: { absolute: "Changelog — HermiteCut" },
@@ -88,7 +88,7 @@ export default async function Changelog() {
           {CHECKOUT_LIVE ? (
             <>Download the latest version from <a className="text-studio-accent underline" href={POLAR_PORTAL_URL || `${CUT_URL}/#purchase`}>your account</a>.</>
           ) : (
-            <>The latest downloads are on the <a className="text-studio-accent underline" href={CUT_DOWNLOAD}>release page</a>.</>
+            <>HermiteCut goes on sale soon. <a className="text-studio-accent underline" href={CUT_NOTIFY}>Ask us to tell you</a>.</>
           )}
         </p>
         <div className="grid gap-5">{render(md)}</div>

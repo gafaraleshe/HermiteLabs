@@ -47,9 +47,9 @@ export const PRODUCTS: Product[] = [
     category: "CRM + invoicing",
     href: FLOW_URL,
     external: true,
-    tagline: "CRM and invoicing, built for creative businesses.",
+    tagline: "Bookings, clients and invoices for creative businesses.",
     blurb:
-      "Bookings to paid invoices, on autopilot: clients, invoices, UK VAT, PDF and email delivery, payment tracking and reminders in one workspace.",
+      "Turn a booking into an invoice with VAT and a PDF, email it, and see who still owes you.",
     accent: "var(--flow)",
     points: ["Clients", "Invoicing", "UK VAT", "Reminders"],
     cta: "Open HermiteFlow",
@@ -69,7 +69,7 @@ export const PRINCIPLES = [
   },
   {
     n: "03",
-    title: "Built in the open",
-    body: "Source, changelogs and releases are public, so you can see exactly what changed and when.",
+    title: "Prices you can see",
+    body: "HermiteCut is one payment. HermiteFlow is free until you outgrow it. Both prices are on the pricing page, with nothing to ask a salesperson.",
   },
 ];

@@ -4,7 +4,7 @@ import { Playground } from "@/components/studio/playground";
 import { BuyButton, Price, RegionToggle } from "@/components/studio/pricing";
 import { FAQ, countFor, counts } from "@/lib/cut";
 import { cutVersion } from "@/lib/cut-version";
-import { CHECKOUT_LIVE, CUT_DOWNLOAD, CUT_DOWNLOAD_MAC, CUT_DOWNLOAD_WIN, CUT_PRICE_GBP, CUT_PRICE_USD, CUT_URL, HUB_URL, POLAR_PORTAL_URL } from "@/lib/config";
+import { CHECKOUT_LIVE, CUT_PRICE_GBP, CUT_PRICE_USD, CUT_URL, HUB_URL, POLAR_PORTAL_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
   title: { absolute: "HermiteCut — effects, motion and sound for DaVinci Resolve" },
@@ -54,6 +54,8 @@ const MANUAL = [
   "Build each caption and title by hand, word by word",
 ];
 
+const AVAILABILITY = `https://schema.org/${CHECKOUT_LIVE ? "InStock" : "OutOfStock"}`;
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
@@ -61,17 +63,15 @@ const jsonLd = {
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Windows 10, Windows 11, macOS 12+",
   url: CUT_URL,
-  downloadUrl: CHECKOUT_LIVE ? `${CUT_URL}/#purchase` : CUT_DOWNLOAD,
+  
   publisher: { "@type": "Organization", name: "Hermite Labs", url: HUB_URL },
-  ...(CHECKOUT_LIVE
-    ? { offers: [
-        { "@type": "Offer", price: CUT_PRICE_GBP.replace(/[^0-9.]/g, ""), priceCurrency: "GBP" },
-        { "@type": "Offer", price: CUT_PRICE_USD.replace(/[^0-9.]/g, ""), priceCurrency: "USD" },
-      ] }
-    : { offers: { "@type": "Offer", price: "0", priceCurrency: "GBP" } }),
+  offers: [
+        { "@type": "Offer", price: CUT_PRICE_GBP.replace(/[^0-9.]/g, ""), priceCurrency: "GBP", availability: AVAILABILITY },
+        { "@type": "Offer", price: CUT_PRICE_USD.replace(/[^0-9.]/g, ""), priceCurrency: "USD", availability: AVAILABILITY },
+      ],
 };
 
-const btnHot = "inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-white font-semibold text-base transition-all shadow-ember-glow active:scale-[0.98]";
+const btnHot = "inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-studio-bg font-semibold text-base transition-all shadow-ember-glow active:scale-[0.98]";
 const btnQuiet = "inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-studio-surface hover:bg-studio-elevated border border-studio-border-strong text-studio-text font-medium text-base transition-all";
 const eyebrow = "font-mono text-xs uppercase tracking-widest text-studio-accent block mb-2";
 const h2 = "font-display font-black text-3xl sm:text-5xl tracking-tight text-studio-text";
@@ -109,24 +109,17 @@ export default function CutPage() {
             <p className="text-base sm:text-xl text-studio-muted leading-relaxed max-w-2xl mx-auto mb-9">
               {counts.templates} effects, transitions and titles, Grid Reveal, {counts.sounds} sound effects, a speed-graph editor, beat markers,
               captions and 3×3 align, inside DaVinci Resolve.{" "}
-              <span className="text-studio-text font-medium">{CHECKOUT_LIVE ? "Pay once. Keep it." : "Free to download."}</span>
+              <span className="text-studio-text font-medium">Pay once. Keep it.</span>
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto mb-5">
-              {CHECKOUT_LIVE ? (
-                <BuyButton className={`w-full sm:w-auto ${btnHot}`} />
-              ) : (
-                <>
-                  <a className={`w-full sm:w-auto ${btnHot}`} href={CUT_DOWNLOAD_WIN}>Download for Windows</a>
-                  <a className={`w-full sm:w-auto ${btnHot}`} href={CUT_DOWNLOAD_MAC}>Download for Mac</a>
-                </>
-              )}
+              <BuyButton className={`w-full sm:w-auto ${btnHot}`} />
               <a className={`w-full sm:w-auto ${btnQuiet}`} href="#playground">Try the demo <span className="text-studio-accent font-mono">↓</span></a>
             </div>
             <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 rounded-xl bg-studio-surface/70 border border-studio-border font-mono text-[11px] text-studio-muted">
               {CHECKOUT_LIVE ? (
                 <><span className="text-studio-text font-semibold">Checkout by Polar</span><span>·</span><span>VAT and sales tax handled</span><span>·</span><span>Instant download</span><span>·</span><span>14-day refunds</span></>
               ) : (
-                <><span className="text-studio-text font-semibold">Version {version}</span><span>·</span><span>Instant download</span><span>·</span><span>No account</span><span>·</span><a className="hover:text-studio-text" href={CUT_DOWNLOAD}>Intel Mac &amp; all files</a></>
+                <><span className="text-studio-text font-semibold"><Price />, one payment</span><span>·</span><span>On sale soon</span><span>·</span><span>14-day refunds</span></>
               )}
             </div>
           </div>
@@ -297,22 +290,20 @@ export default function CutPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-studio-border">
                 <div>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-studio-green/15 border border-studio-green/30 font-mono text-xs font-medium text-studio-green mb-3">
-                    {CHECKOUT_LIVE ? "ONE-TIME PAYMENT · NO SUBSCRIPTION" : "FREE DOWNLOAD TODAY"}
+                    {CHECKOUT_LIVE ? "ONE-TIME PAYMENT · NO SUBSCRIPTION" : "ON SALE SOON"}
                   </span>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-display font-black text-5xl sm:text-6xl tracking-tight text-studio-text">{CHECKOUT_LIVE ? <Price /> : "Free"}</span>
-                    <span className="font-mono text-sm text-studio-muted">{CHECKOUT_LIVE ? "one-time · updates for version 2" : `version ${version}`}</span>
+                    <span className="font-display font-black text-5xl sm:text-6xl tracking-tight text-studio-text"><Price /></span>
+                    <span className="font-mono text-sm text-studio-muted">one-time · updates for version 2</span>
                   </div>
                   <p className="font-mono text-[11px] text-studio-muted mt-1.5">
-                    {CHECKOUT_LIVE ? "VAT and US sales tax are handled by Polar at checkout" : `The licence (${CUT_PRICE_GBP} / ${CUT_PRICE_USD}, one-time) goes on sale soon`}
+                    VAT and US sales tax are handled by Polar at checkout
                   </p>
                 </div>
-                {CHECKOUT_LIVE && (
-                  <div className="self-start sm:self-center">
+                                  <div className="self-start sm:self-center">
                     <span className="font-mono text-[10px] uppercase tracking-wider text-studio-muted block mb-1.5 sm:text-right">Region</span>
                     <RegionToggle size="md" long />
                   </div>
-                )}
               </div>
               <div className="py-8 border-b border-studio-border">
                 <div className="font-mono text-xs uppercase tracking-wider text-studio-muted mb-4">Included:</div>
@@ -326,16 +317,9 @@ export default function CutPage() {
                 </div>
               </div>
               <div className="pt-8">
-                {CHECKOUT_LIVE ? (
-                  <BuyButton label="Buy with Polar" className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-white font-display font-black text-base sm:text-lg tracking-wide uppercase transition-all shadow-ember-glow flex items-center justify-center gap-3 active:scale-[0.99]" />
-                ) : (
-                  <div className="grid sm:grid-cols-2 gap-3">
-                    <a href={CUT_DOWNLOAD_WIN} className="py-4 px-6 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-white font-display font-black text-base tracking-wide uppercase transition-all shadow-ember-glow text-center">Download for Windows</a>
-                    <a href={CUT_DOWNLOAD_MAC} className="py-4 px-6 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-white font-display font-black text-base tracking-wide uppercase transition-all shadow-ember-glow text-center">Download for Mac</a>
-                  </div>
-                )}
+                <BuyButton label="Buy HermiteCut" className="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-studio-bg font-display font-black text-base sm:text-lg tracking-wide uppercase transition-all shadow-ember-glow flex items-center justify-center gap-3 active:scale-[0.99]" />
                 <div className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-xs text-studio-muted text-center">
-                  <span>{CHECKOUT_LIVE ? "Licence key by email" : "Instant download"}</span><span>·</span><span>Two computers</span><span>·</span><a className="hover:text-studio-text" href={`${HUB_URL}/refunds`}>14-day refunds</a>
+                  <span>Licence key by email</span><span>·</span><span>Two computers</span><span>·</span><a className="hover:text-studio-text" href={`${HUB_URL}/refunds`}>14-day refunds</a>
                 </div>
                 {CHECKOUT_LIVE && POLAR_PORTAL_URL && (
                   <p className="mt-3 text-center font-mono text-xs"><a className="text-studio-accent hover:underline" href={POLAR_PORTAL_URL}>Already bought? Get your key and downloads →</a></p>

@@ -4,7 +4,7 @@ import { BuyButton, Price, RegionProvider } from "@/components/studio/pricing";
 import { PRINCIPLES } from "@/lib/products";
 import { counts } from "@/lib/cut";
 import { cutVersion } from "@/lib/cut-version";
-import { CHECKOUT_LIVE, CUT_URL, FLOW_URL, HUB_URL } from "@/lib/config";
+import { CUT_URL, FLOW_PRICE, FLOW_URL, HUB_URL } from "@/lib/config";
 import "./studio.css";
 
 export const metadata: Metadata = {
@@ -67,8 +67,8 @@ export default function Home() {
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 mb-8 font-mono text-xs">
                       <div className={fact}>
-                        <div className="text-studio-muted text-[10px]">LICENCE</div>
-                        <div className="text-studio-text font-semibold mt-0.5">{CHECKOUT_LIVE ? <>One-time (<Price />)</> : "Free download"}</div>
+                        <div className="text-studio-muted text-[10px]">PRICE</div>
+                        <div className="text-studio-text font-semibold mt-0.5"><Price />, one payment</div>
                       </div>
                       <div className={fact}>
                         <div className="text-studio-muted text-[10px]">COMPATIBILITY</div>
@@ -77,7 +77,7 @@ export default function Home() {
                     </div>
                   </div>
                   <div className="flex flex-col sm:flex-row gap-3">
-                    <a href={CUT_URL} className="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-white font-display font-black text-sm uppercase tracking-wider shadow-ember-glow text-center transition-all">
+                    <a href={CUT_URL} className="flex-1 py-3.5 px-5 rounded-xl bg-gradient-to-r from-studio-accent to-studio-accent-deep hover:opacity-95 text-studio-bg font-display font-black text-sm uppercase tracking-wider shadow-ember-glow text-center transition-all">
                       Explore HermiteCut →
                     </a>
                     <BuyButton short label="Buy" className="py-3.5 px-5 rounded-xl bg-studio-bg hover:bg-studio-elevated border border-studio-border-strong text-studio-text font-mono text-xs font-semibold text-center transition-colors" />
@@ -94,17 +94,17 @@ export default function Home() {
                     <h2 className="font-display font-black text-3xl text-studio-text tracking-tight mb-2">HermiteFlow</h2>
                     <p className="font-mono text-xs text-studio-muted mb-4">flow.hermitelabs.com · clients &amp; invoicing</p>
                     <p className="text-sm sm:text-base text-studio-muted leading-relaxed mb-6">
-                      Bookings to paid invoices, on autopilot: clients, invoices with UK VAT, PDF and email delivery, payment tracking and
-                      reminders in one workspace, built for creative businesses.
+                      Turn a booking into an invoice with VAT and a PDF, email it to the client, and see who still owes you. Free for {FLOW_PRICE.freeClients} clients
+                      and {FLOW_PRICE.freeInvoices} invoices a month.
                     </p>
                     <div className="grid grid-cols-2 gap-2.5 mb-8 font-mono text-xs">
                       <div className={fact}>
-                        <div className="text-studio-muted text-[10px]">CORE</div>
-                        <div className="text-studio-text font-semibold mt-0.5">Clients · Invoices</div>
+                        <div className="text-studio-muted text-[10px]">PRICE</div>
+                        <div className="text-studio-text font-semibold mt-0.5">Free, then £{FLOW_PRICE.monthly} a month</div>
                       </div>
                       <div className={fact}>
                         <div className="text-studio-muted text-[10px]">BUILT FOR</div>
-                        <div className="text-studio-text font-semibold mt-0.5">UK VAT · reminders</div>
+                        <div className="text-studio-text font-semibold mt-0.5">Photo, film &amp; studios</div>
                       </div>
                     </div>
                   </div>
@@ -112,8 +112,8 @@ export default function Home() {
                     <a href={FLOW_URL} className="flex-1 py-3.5 px-5 rounded-xl bg-studio-elevated hover:bg-studio-border-strong border border-studio-border-strong text-studio-text font-display font-black text-sm uppercase tracking-wider text-center transition-colors">
                       Open HermiteFlow ↗
                     </a>
-                    <a href={CUT_URL} className="py-3.5 px-5 rounded-xl bg-studio-bg hover:bg-studio-elevated border border-studio-border text-studio-muted hover:text-studio-text font-mono text-xs text-center transition-colors">
-                      See HermiteCut
+                    <a href={`${FLOW_URL}/signup`} className="py-3.5 px-5 rounded-xl bg-studio-bg hover:bg-studio-elevated border border-studio-border text-studio-muted hover:text-studio-text font-mono text-xs text-center transition-colors">
+                      Create account
                     </a>
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export default function Home() {
               <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-3">
                 {PRINCIPLES.map(p => (
                   <div key={p.n} className="rounded-2xl bg-studio-surface/80 border border-studio-border p-5">
-                    <div className="font-mono text-[11px] uppercase tracking-wider text-studio-accent">{p.n} · {p.title}</div>
+                    <div className="font-mono text-[11px] uppercase tracking-wider text-studio-accent">{p.title}</div>
                     <p className="text-xs sm:text-sm text-studio-muted mt-2 leading-relaxed">{p.body}</p>
                   </div>
                 ))}

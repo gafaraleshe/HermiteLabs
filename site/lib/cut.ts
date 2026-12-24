@@ -137,6 +137,6 @@ export const FAQ = [
   },
   {
     q: "How do I get help?",
-    a: "Open an issue on GitHub with what you tried and your Resolve version. Bugs and feature requests go to the same place, and you can follow the fix in the changelog.",
+    a: "Use the contact page at hermitelabs.com/contact, with what you tried and your Resolve version. Bugs and feature requests go to the same place.",
   },
 ];
