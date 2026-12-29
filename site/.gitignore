@@ -1,1 +1,7 @@
 *.tsbuildinfo
+
+# cloudflare
+.wrangler/
+.dev.vars*
+/out/
+next-env.d.ts

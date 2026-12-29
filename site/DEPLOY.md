@@ -1,31 +1,28 @@
 # Deploying hermitelabs.com and cut.hermitelabs.com
 
-Both sites are one Next.js app (this `site/` folder) on **one Vercel project**.
-`middleware.ts` routes by host:
+Both sites are one Next.js app (this `site/` folder), built to static files in
+`out/` and served by one Cloudflare Worker, `hermitelabs` (`wrangler.jsonc`).
+`worker.ts` routes by host:
 
 | Host | Serves |
 |---|---|
-| `hermitelabs.com`, `www.hermitelabs.com` | the Hermite Labs hub (`app/page.tsx`), legal pages; `/cut/*` 301 → cut.hermitelabs.com |
+| `www.hermitelabs.com` | the Hermite Labs hub (`app/page.tsx`), legal pages; `/cut/*` and `/flow/*` 301 to their subdomains |
 | `cut.hermitelabs.com` | HermiteCut (`app/(resolve)/cut`) at `/`, its changelog at `/changelog`, the shared legal pages |
-| anything else (previews, localhost) | everything as-is, including `/cut` for testing |
+| `hermitelabs.com`, `www.cut.hermitelabs.com` | redirect to the two above |
+| anything else (workers.dev, localhost) | everything as-is, including `/cut` for testing |
 
-## Vercel settings
+Cloudflare builds and deploys every push to the default branch: Workers & Pages →
+`hermitelabs` → Settings → Build, with root directory `site`.
 
-- Framework preset **Next.js**, Root Directory **`site`**, default build
-  (`next build`) and output.
-- **Domains** (Project → Settings → Domains): `hermitelabs.com`,
-  `www.hermitelabs.com` and `cut.hermitelabs.com`, all on this project. The
-  cut subdomain is already attached; it serves HermiteCut once this branch is
-  in production.
-- **Production branch:** the branch these changes are merged into.
+## Build variables (Workers & Pages → `hermitelabs` → Settings → Build → Variables)
 
-## Environment variables (Project → Settings → Environment Variables)
+The pages are built ahead of time, so these are read at build time: redeploy after
+changing one.
 
 | Name | Needed | What it does |
 |---|---|---|
 | `NEXT_PUBLIC_POLAR_CHECKOUT_URL` | when you start selling | The Polar checkout link. Empty = Buy buttons become "Tell me when it's on sale" and open the contact form. |
 | `NEXT_PUBLIC_CUT_PRICE_GBP` | optional | The UK price label (default `£30`). See the table below. |
-| `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | only for `/api/waitlist` | Unchanged from before. |
 
 You can also set the checkout link in `lib/config.ts` (`POLAR_CHECKOUT_URL`).
 Redeploy after changing either.
@@ -42,12 +39,11 @@ once it is set.
   `build/HermiteCut-manifest.json` (`python tools/fusegen/build_pack.py`).
 - `data/cut-sounds.json` and `public/cut/sfx/`: samples from HermiteCut's
   `build/sfx` (`python tools/sfxgen/sfxgen.py`).
-- `data/hermitecut-changelog.md`: a copy of HermiteCut's `CHANGELOG.md`. The
-  changelog page also fetches the copy on GitHub's main branch at build and
-  uses whichever is newer.
+- `data/hermitecut-changelog.md`: a copy of HermiteCut's `CHANGELOG.md`. Copy it
+  across after each release: it also feeds the app's update check.
 
-Check locally with `npm ci && npx next build && npx next start`, then
-`curl -H "Host: cut.hermitelabs.com" localhost:3000/` to test the host routing.
+Check locally with `npm ci && npm run preview`, then
+`curl -H "Host: cut.hermitelabs.com" localhost:8787/` to test the host routing.
 
 
 ## Prices and checkout (studio design, Nov 2026)
@@ -61,4 +57,4 @@ Check locally with `npm ci && npx next build && npx next start`, then
 | `NEXT_PUBLIC_CUT_PRICE_USD` | `$50` | Price for the US. Visitors can switch region; it is guessed from their time zone. |
 
 Redeploy after changing them. `hermitelabs.com/cut` and `hermitelabs.com/flow` 301 to
-`cut.hermitelabs.com` and `flow.hermitelabs.com` (middleware.ts).
+`cut.hermitelabs.com` and `flow.hermitelabs.com` (worker.ts).

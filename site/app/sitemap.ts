@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { CUT_URL, HUB_URL } from "@/lib/config";
 
+export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   return [

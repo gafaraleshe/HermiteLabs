@@ -9,24 +9,9 @@ export const metadata: Metadata = {
   alternates: { canonical: `${CUT_URL}/changelog` },
 };
 
-/**
- * Fed from HermiteCut's CHANGELOG.md: data/hermitecut-changelog.md is a copy
- * (refresh it when HermiteCut releases), and the copy on GitHub's main branch
- * is used instead whenever it is newer.
- */
-const RAW = "https://raw.githubusercontent.com/gafaraleshe/HermiteCut/main/CHANGELOG.md";
-
-async function source(): Promise<string> {
-  const local = fs.readFileSync(path.join(process.cwd(), "data", "hermitecut-changelog.md"), "utf8");
-  try {
-    const r = await fetch(RAW, { next: { revalidate: 3600 } });
-    if (r.ok) {
-      const remote = await r.text();
-      const ver = (t: string) => (t.match(/^## \[(\d+\.\d+\.\d+)\]/m) || [])[1] || "0";
-      if (ver(remote).localeCompare(ver(local), undefined, { numeric: true }) > 0) return remote;
-    }
-  } catch { /* offline build: use the copy */ }
-  return local;
+/** Fed from data/hermitecut-changelog.md, a copy of HermiteCut's CHANGELOG.md. */
+function source(): string {
+  return fs.readFileSync(path.join(process.cwd(), "data", "hermitecut-changelog.md"), "utf8");
 }
 
 function inline(s: string): React.ReactNode[] {
@@ -77,7 +62,7 @@ function render(md: string) {
 }
 
 export default async function Changelog() {
-  const md = await source();
+  const md = source();
   return (
     <main id="main" className="studio-grid-bg">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">

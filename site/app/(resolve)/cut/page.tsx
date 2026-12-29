@@ -7,6 +7,7 @@ import { cutVersion } from "@/lib/cut-version";
 import { CHECKOUT_LIVE, CUT_PRICE_GBP, CUT_PRICE_USD, CUT_URL, HUB_URL, POLAR_PORTAL_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CUT_URL),
   title: { absolute: "HermiteCut — effects, motion and sound for DaVinci Resolve" },
   description: `${counts.templates} effects, transitions and titles, Grid Reveal, ${counts.sounds} sound effects, a speed-graph editor, beat markers, captions and 3×3 align, inside DaVinci Resolve. Windows and macOS.`,
   alternates: { canonical: CUT_URL },

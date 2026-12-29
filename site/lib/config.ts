@@ -1,7 +1,7 @@
 /**
  * Site-wide settings. Change values here, not in the pages.
  */
-/** The hub. Vercel serves it on www (the bare domain redirects there). */
+/** The hub. It is served on www (the bare domain redirects there). */
 export const HUB_URL = "https://www.hermitelabs.com";
 export const FLOW_URL = "https://flow.hermitelabs.com";
 export const CUT_URL = "https://cut.hermitelabs.com";
@@ -33,7 +33,7 @@ export const FLOW_PRICE = { monthly: 12, annual: 120, freeClients: 5, freeInvoic
  * The Polar checkout link for HermiteCut. While this is empty, every "Buy"
  * button becomes "Tell me when it's on sale" and opens the contact form. Paste the link from
  * Polar (Products → HermiteCut → Checkout link), or set
- * NEXT_PUBLIC_POLAR_CHECKOUT_URL in Vercel, then redeploy.
+ * NEXT_PUBLIC_POLAR_CHECKOUT_URL (see DEPLOY.md), then redeploy.
  */
 export const POLAR_CHECKOUT_URL = process.env.NEXT_PUBLIC_POLAR_CHECKOUT_URL || "";
 /** Where buyers find their licence key and downloads (Polar customer portal). */
@@ -42,7 +42,7 @@ export const POLAR_PORTAL_URL = process.env.NEXT_PUBLIC_POLAR_PORTAL_URL || "";
 export const CHECKOUT_LIVE = Boolean(POLAR_CHECKOUT_URL);
 /**
  * HermiteCut's one-time price by region (the owner's pricing, Nov 2026):
- * £30 in the UK and elsewhere, $50 in the US. Override in Vercel with
+ * £30 in the UK and elsewhere, $50 in the US. Override with
  * NEXT_PUBLIC_CUT_PRICE_GBP / NEXT_PUBLIC_CUT_PRICE_USD.
  */
 export const CUT_PRICE_GBP = process.env.NEXT_PUBLIC_CUT_PRICE_GBP || "£30";

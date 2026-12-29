@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HUB_URL } from "@/lib/config";
 import "./globals.css";
 
 /**
@@ -9,6 +10,7 @@ import "./globals.css";
  * footer via app/(resolve)/layout.tsx.
  */
 export const metadata: Metadata = {
+  metadataBase: new URL(HUB_URL),
   title: {
     default: "Hermite Labs — software for creative businesses",
     template: "%s — Hermite Labs",
